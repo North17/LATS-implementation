@@ -85,6 +85,14 @@ def main():
                 res = METHODS[method](llm, prob, tests, cfg)
                 tree = res.pop("tree", None)
                 passed = check_official(res["code"], prob["test"], prob["entry_point"])
+                trace = res.pop("trace", None)
+                if trace:                      # hidden-test result after each iteration
+                    graded = {}
+                    for c in trace:
+                        if c not in graded:
+                            graded[c] = check_official(c, prob["test"], prob["entry_point"])
+                    trace += [trace[-1]] * (cfg.k + 1 - len(trace))   # early stop: answer stays
+                    res["passed_by_iter"] = [graded[c] for c in trace]
 
                 row = {"task_id": prob["task_id"], "method": method, "model": cfg.model,
                        "passed": passed, "n_internal_tests": len(tests),

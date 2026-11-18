@@ -14,6 +14,7 @@ def run_reflexion(llm, problem, tests, cfg):
     code = generate_initial(llm, problem)
     r = run_tests(code, tests)
     best = (r["ratio"], code)
+    trace = [code]                     # best answer so far after each iteration
     memory = []
     it = 0
     for it in range(1, cfg.k + 1):
@@ -25,4 +26,6 @@ def run_reflexion(llm, problem, tests, cfg):
         r = run_tests(code, tests)
         if r["ratio"] >= best[0]:
             best = (r["ratio"], code)
-    return {"code": best[1], "internal_ratio": best[0], "iterations": it, "nodes": it + 1}
+        trace.append(best[1])
+    return {"code": best[1], "internal_ratio": best[0], "iterations": it, "nodes": it + 1,
+            "trace": trace}

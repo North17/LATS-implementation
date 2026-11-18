@@ -57,6 +57,11 @@ def all_nodes(root):
     return out
 
 
+def pick_answer(root):
+    """Highest internal pass rate; ties go to the shallowest node."""
+    return max(all_nodes(root), key=lambda n: (n.reward, -n.depth, n.value))
+
+
 def _quiet(*args, **kwargs):
     pass
 
@@ -67,6 +72,7 @@ def run_lats(llm, problem, tests, cfg, log=_quiet):
     root = Node(root_code, run_tests(root_code, tests))
     seen = {normalise(root_code): root}
     log(f"root  #{root.id}: first attempt passes {root.reward:.2f} of internal tests")
+    trace = [root.code]                # answer LATS would give after each iteration
 
     it = 0
     if root.reward < 1.0:
@@ -107,6 +113,7 @@ def run_lats(llm, problem, tests, cfg, log=_quiet):
 
             if any(c.reward == 1.0 for c in new_children):
                 log("solved: a child passes all internal tests, stopping early")
+                trace.append(pick_answer(root).code)
                 break
 
             # 5. Backpropagation: V <- (V * (N - 1) + r) / N up to the root
@@ -119,11 +126,11 @@ def run_lats(llm, problem, tests, cfg, log=_quiet):
                 n.value = (n.value * (n.visits - 1) + r) / n.visits
                 n = n.parent
             log(f"backprop  r={r:.2f} from #{node.id} up to the root")
+            trace.append(pick_answer(root).code)
 
-    # Answer: highest internal pass rate; ties go to the shallowest node.
     nodes = all_nodes(root)
-    best = max(nodes, key=lambda n: (n.reward, -n.depth, n.value))
+    best = pick_answer(root)
     log(f"\nreturn  #{best.id} (reward {best.reward:.2f}, depth {best.depth}) "
         f"out of {len(nodes)} programs")
     return {"code": best.code, "internal_ratio": best.reward, "iterations": it,
-            "nodes": len(nodes), "tree": root.to_dict()}
+            "nodes": len(nodes), "tree": root.to_dict(), "trace": trace}
