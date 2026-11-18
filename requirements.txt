@@ -1,0 +1,2 @@
+# The code uses only the Python standard library. matplotlib is needed only for charts.
+matplotlib>=3.5

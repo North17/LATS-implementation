@@ -1,0 +1,692 @@
+{
+ "HumanEval/0|llm|6": [
+  "assert has_close_elements([1.0, 2.0, 3.0], 0.5) == False",
+  "assert has_close_elements([1.0, 2.8, 3.0, 4.0, 5.0, 2.0], 0.3) == True",
+  "assert has_close_elements([1.0, 2.0, 3.0, 4.0, 5.0, 2.0], 0.2) == True",
+  "assert has_close_elements([1.0, 2.0, 3.0, 4.0, 5.0, 2.0], 0.1) == True",
+  "assert has_close_elements([1.0, 2.0, 3.0, 4.0, 5.0, 2.0], 0.0) == True",
+  "assert has_close_elements([1.0, 2.0, 3.0, 4.0, 5.0, 2.0], 0.01) == False"
+ ],
+ "HumanEval/1|llm|6": [
+  "assert separate_paren_groups('( ) (( )) (( )( ))') == ['()', '(())', '(()())']",
+  "assert separate_paren_groups('()') == ['()']",
+  "assert separate_paren_groups('(()())') == ['(()())']",
+  "assert separate_paren_groups('()()') == ['()()', '()']",
+  "assert separate_paren_groups('((()))') == ['((()))']",
+  "assert separate_paren_groups('()()()') == ['()()', '()()', '()']"
+ ],
+ "HumanEval/2|llm|6": [
+  "assert truncate_number(3.5) == 0.5",
+  "assert truncate_number(10.0) == 0.0",
+  "assert truncate_number(0.9) == 0.9",
+  "assert truncate_number(5.5) == 0.5",
+  "assert truncate_number(1.1) == 0.1",
+  "assert truncate_number(0.0) == 0.0"
+ ],
+ "HumanEval/3|llm|6": [
+  "assert below_zero([1, 2, 3]) == False",
+  "assert below_zero([1, 2, -4, 5]) == True",
+  "assert below_zero([0, 0, 0]) == False",
+  "assert below_zero([-1, -2, -3]) == True",
+  "assert below_zero([1, -2, 3, -4]) == True",
+  "assert below_zero([1, 2, 3, 4, 5]) == False"
+ ],
+ "HumanEval/4|llm|6": [
+  "assert mean_absolute_deviation([1.0, 2.0, 3.0, 4.0]) == 1.0",
+  "assert mean_absolute_deviation([1.0, 2.0, 3.0, 4.0, 5.0]) == 1.0",
+  "assert mean_absolute_deviation([1.0, 2.0, 3.0, 4.0, 5.0, 6.0]) == 1.0",
+  "assert mean_absolute_deviation([1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0]) == 1.0",
+  "assert mean_absolute_deviation([1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0]) == 1.0",
+  "assert mean_absolute_deviation([1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0]) == 1.0"
+ ],
+ "HumanEval/5|llm|6": [
+  "assert intersperse([], 4) == []",
+  "assert intersperse([1, 2, 3], 4) == [1, 4, 2, 4, 3]",
+  "assert intersperse([1, 2, 3], 0) == [1, 0, 2, 0, 3]",
+  "assert intersperse([1, 2, 3], 1) == [1, 1, 2, 1, 3]",
+  "assert intersperse([1, 2, 3], 2) == [1, 2, 2, 3]",
+  "assert intersperse([1, 2, 3], 3) == [1, 2, 3, 3]"
+ ],
+ "HumanEval/6|llm|6": [
+  "assert parse_nested_parens('(()()) ((())) () ((())()())') == [2, 3, 1, 3]",
+  "assert parse_nested_parens('()') == [1]",
+  "assert parse_nested_parens('()()') == [2]",
+  "assert parse_nested_parens('()()()') == [3]",
+  "assert parse_nested_parens('()()()()') == [4]",
+  "assert parse_nested_parens('()()()()()') == [5]"
+ ],
+ "HumanEval/7|llm|6": [
+  "assert filter_by_substring([], 'a') == []",
+  "assert filter_by_substring(['abc', 'bacd', 'cde', 'array'], 'a') == ['abc', 'bacd', 'array']",
+  "assert filter_by_substring(['hello', 'world', 'python', 'programming'], 'o') == ['hello', 'world', 'python', 'programming']",
+  "assert filter_by_substring(['apple', 'banana', 'cherry'], 'a') == ['apple', 'banana']",
+  "assert filter_by_substring(['apple', 'banana', 'cherry'], 'z') == []",
+  "assert filter_by_substring(['123', '456', '789'], '1') == ['123']"
+ ],
+ "HumanEval/8|llm|6": [
+  "assert sum_product([]) == (0, 1)",
+  "assert sum_product([1, 2, 3, 4]) == (10, 24)",
+  "assert sum_product([1, -2, 3, -4]) == (-6, -24)",
+  "assert sum_product([0, 0, 0]) == (0, 1)",
+  "assert sum_product([1, 2, 3]) == (6, 6)",
+  "assert sum_product([-1, -2, -3]) == (-6, -6)"
+ ],
+ "HumanEval/9|llm|6": [
+  "assert rolling_max([1, 2, 3, 2, 3, 4, 2]) == [1, 2, 3, 3, 3, 4, 4]",
+  "assert rolling_max([5, 3, 7, 1, 9, 2]) == [5, 5, 7, 7, 9, 9]",
+  "assert rolling_max([10, 10, 10, 10, 10]) == [10, 10, 10, 10, 10]",
+  "assert rolling_max([1, 2, 3, 4, 5]) == [1, 2, 3, 4, 5]",
+  "assert rolling_max([5, 4, 3, 2, 1]) == [5, 5, 5, 5, 5]",
+  "assert rolling_max([]) == []"
+ ],
+ "HumanEval/10|llm|6": [
+  "assert make_palindrome('') == ''",
+  "assert make_palindrome('cat') == 'catac'",
+  "assert make_palindrome('cata') == 'catac'",
+  "assert make_palindrome('level') == 'level'",
+  "assert make_palindrome('noon') == 'noon'",
+  "assert make_palindrome('hello') == 'olleh'"
+ ],
+ "HumanEval/11|llm|6": [
+  "assert string_xor('010', '110') == '100'",
+  "assert string_xor('101', '010') == '111'",
+  "assert string_xor('111', '111') == '000'",
+  "assert string_xor('000', '000') == '000'",
+  "assert string_xor('111', '000') == '111'",
+  "assert string_xor('000', '111') == '111'"
+ ],
+ "HumanEval/12|llm|6": [
+  "assert longest([]) is None",
+  "assert longest(['a', 'b', 'c']) == 'a'",
+  "assert longest(['a', 'bb', 'ccc']) == 'ccc'",
+  "assert longest(['a', 'b', 'c', 'd']) == 'd'",
+  "assert longest(['a', 'b', 'c', 'd', 'e']) == 'e'",
+  "assert longest(['a', 'b', 'c', 'd', 'e', 'f']) == 'f'"
+ ],
+ "HumanEval/13|llm|6": [
+  "assert greatest_common_divisor(3, 5) == 1",
+  "assert greatest_common_divisor(25, 15) == 5",
+  "assert greatest_common_divisor(100, 80) == 20",
+  "assert greatest_common_divisor(17, 17) == 17",
+  "assert greatest_common_divisor(100, 10) == 10",
+  "assert greatest_common_divisor(1, 1) == 1"
+ ],
+ "HumanEval/14|llm|6": [
+  "assert all_prefixes('abc') == ['a', 'ab', 'abc']",
+  "assert all_prefixes('hello') == ['h', 'he', 'hel', 'hell', 'hello']",
+  "assert all_prefixes('') == []",
+  "assert all_prefixes('a') == ['a']",
+  "assert all_prefixes('ab') == ['a', 'ab']",
+  "assert all_prefixes('abcde') == ['a', 'ab', 'abc', 'abcd', 'abcde']"
+ ],
+ "HumanEval/15|llm|6": [
+  "assert string_sequence(0) == '0'",
+  "assert string_sequence(1) == '0 1'",
+  "assert string_sequence(2) == '0 1 2'",
+  "assert string_sequence(3) == '0 1 2 3'",
+  "assert string_sequence(4) == '0 1 2 3 4'",
+  "assert string_sequence(5) == '0 1 2 3 4 5'"
+ ],
+ "HumanEval/16|llm|6": [
+  "assert count_distinct_characters('xyzXYZ') == 3",
+  "assert count_distinct_characters('Jerry') == 4",
+  "assert count_distinct_characters('HelloWorld') == 7",
+  "assert count_distinct_characters('Python3.8') == 9",
+  "assert count_distinct_characters('1234567890') == 10",
+  "assert count_distinct_characters('') == 0"
+ ],
+ "HumanEval/17|llm|6": [
+  "assert parse_music('o o| .| o| o| .| .| .| .| o o') == [4, 2, 1, 2, 2, 1, 1, 1, 1, 4, 4]"
+ ],
+ "HumanEval/18|llm|6": [
+  "assert how_many_times('', 'a') == 0",
+  "assert how_many_times('aaa', 'a') == 3",
+  "assert how_many_times('aaaa', 'aa') == 3",
+  "assert how_many_times('ababab', 'ab') == 3",
+  "assert how_many_times('hello', 'o') == 2",
+  "assert how_many_times('testtest', 'test') == 2"
+ ],
+ "HumanEval/19|llm|6": [
+  "assert sort_numbers('three one five') == 'one three five'",
+  "assert sort_numbers('nine eight seven') == 'seven eight nine'",
+  "assert sort_numbers('zero four two') == 'zero two four'",
+  "assert sort_numbers('six four two') == 'two four six'",
+  "assert sort_numbers('nine eight seven six') == 'six seven eight nine'",
+  "assert sort_numbers('zero one two three four five six seven eight nine') == 'zero one two three four five six seven eight nine'"
+ ],
+ "HumanEval/20|llm|6": [
+  "assert find_closest_elements([1.0, 2.0, 3.0, 4.0, 5.0, 2.2]) == (2.0, 2.2)",
+  "assert find_closest_elements([1.0, 2.0, 3.0, 4.0, 5.0, 2.0]) == (2.0, 2.0)"
+ ],
+ "HumanEval/21|llm|6": [
+  "assert rescale_to_unit([1.0, 2.0, 3.0, 4.0, 5.0]) == [0.0, 0.25, 0.5, 0.75, 1.0]",
+  "assert rescale_to_unit([-1.0, 0.0, 1.0]) == [0.0, 0.5, 1.0]",
+  "assert rescale_to_unit([0.0, 0.0, 0.0]) == [0.0, 0.0, 0.0]",
+  "assert rescale_to_unit([10.0, 20.0, 30.0]) == [0.0, 0.5, 1.0]",
+  "assert rescale_to_unit([-10.0, -20.0, -30.0]) == [0.0, 0.5, 1.0]",
+  "assert rescale_to_unit([1.0, 1.0, 1.0]) == [0.0, 0.0, 0.0]"
+ ],
+ "HumanEval/22|llm|6": [
+  "assert filter_integers(['a', 3.14, 5]) == [5]",
+  "assert filter_integers([1, 2, 3, 'abc', {}, []]) == [1, 2, 3]"
+ ],
+ "HumanEval/23|llm|6": [
+  "assert strlen('') == 0",
+  "assert strlen('abc') == 3",
+  "assert strlen('hello world') == 11",
+  "assert strlen('Python') == 6",
+  "assert strlen('12345') == 5"
+ ],
+ "HumanEval/24|llm|6": [
+  "assert largest_divisor(15) == 5",
+  "assert largest_divisor(28) == 14",
+  "assert largest_divisor(100) == 50",
+  "assert largest_divisor(1) == 1",
+  "assert largest_divisor(2) == 1",
+  "assert largest_divisor(3) == 1"
+ ],
+ "HumanEval/25|llm|6": [
+  "assert factorize(8) == [2, 2, 2]",
+  "assert factorize(25) == [5, 5]",
+  "assert factorize(70) == [2, 5, 7]",
+  "assert factorize(1) == [1]",
+  "assert factorize(2) == [2]",
+  "assert factorize(3) == [3]"
+ ],
+ "HumanEval/26|llm|6": [
+  "assert remove_duplicates([1, 2, 3, 2, 4]) == [1, 3, 4]",
+  "assert remove_duplicates([5, 5, 5, 5, 5]) == []",
+  "assert remove_duplicates([10, 20, 30, 40, 50]) == [10, 20, 30, 40, 50]",
+  "assert remove_duplicates([1, 2, 3, 4, 5]) == [1, 2, 3, 4, 5]",
+  "assert remove_duplicates([1, 1, 1, 1, 1]) == []",
+  "assert remove_duplicates([]) == []"
+ ],
+ "HumanEval/27|llm|6": [
+  "assert flip_case('Hello') == 'hELLO'",
+  "assert flip_case('WORLD') == 'world'",
+  "assert flip_case('Python') == 'pYTHON'",
+  "assert flip_case('123') == '123'",
+  "assert flip_case('') == ''",
+  "assert flip_case('aBcDeF') == 'AbCdEf'"
+ ],
+ "HumanEval/28|llm|6": [
+  "assert concatenate([]) == ''",
+  "assert concatenate(['a', 'b', 'c']) == 'abc'",
+  "assert concatenate(['hello', ' ', 'world']) == 'hello world'",
+  "assert concatenate(['1', '2', '3']) == '123'",
+  "assert concatenate(['Python', 'is', 'awesome']) == 'Python is awesome'",
+  "assert concatenate(['123', '456', '789']) == '123456789'"
+ ],
+ "HumanEval/29|llm|6": [
+  "assert filter_by_prefix([], 'a') == []",
+  "assert filter_by_prefix(['abc', 'bcd', 'cde', 'array'], 'a') == ['abc', 'array']",
+  "assert filter_by_prefix(['apple', 'banana', 'cherry', 'date'], 'a') == ['apple', 'banana']",
+  "assert filter_by_prefix(['apple', 'banana', 'cherry', 'date'], 'b') == ['banana', 'cherry']",
+  "assert filter_by_prefix(['apple', 'banana', 'cherry', 'date'], 'c') == ['cherry']",
+  "assert filter_by_prefix(['apple', 'banana', 'cherry', 'date'], 'd') == ['date']"
+ ],
+ "HumanEval/0|both|6": [
+  "assert has_close_elements([1.0, 2.0, 3.0], 0.5) == False",
+  "assert has_close_elements([1.0, 2.8, 3.0, 4.0, 5.0, 2.0], 0.3) == True",
+  "assert has_close_elements([1.0, 2.0, 3.0, 4.0, 5.0, 2.0], 0.2) == True",
+  "assert has_close_elements([1.0, 2.0, 3.0, 4.0, 5.0, 2.0], 0.1) == True",
+  "assert has_close_elements([1.0, 2.0, 3.0, 4.0, 5.0, 2.0], 0.0) == True",
+  "assert has_close_elements([1.0, 2.0, 3.0, 4.0, 5.0, 2.0], 0.01) == False"
+ ],
+ "HumanEval/1|both|6": [
+  "assert separate_paren_groups('( ) (( )) (( )( ))') == ['()', '(())', '(()())']",
+  "assert separate_paren_groups('()()()') == ['()', '()', '()']",
+  "assert separate_paren_groups('(()())') == ['(()())']",
+  "assert separate_paren_groups('()') == ['()']",
+  "assert separate_paren_groups('') == []",
+  "assert separate_paren_groups('((()))') == ['((()))']"
+ ],
+ "HumanEval/2|both|6": [
+  "assert truncate_number(3.5) == 0.5",
+  "assert truncate_number(10.0) == 0.0",
+  "assert truncate_number(0.9) == 0.9",
+  "assert truncate_number(5.5) == 0.5",
+  "assert truncate_number(1.1) == 0.1",
+  "assert truncate_number(0.0) == 0.0"
+ ],
+ "HumanEval/3|both|6": [
+  "assert below_zero([1, 2, 3]) == False",
+  "assert below_zero([1, 2, -4, 5]) == True",
+  "assert below_zero([0, 0, 0]) == False",
+  "assert below_zero([-1, -2, -3]) == True",
+  "assert below_zero([1, -2, 3, -4]) == True",
+  "assert below_zero([1, 2, 3, 4, 5]) == False"
+ ],
+ "HumanEval/4|both|6": [
+  "assert mean_absolute_deviation([1.0, 2.0, 3.0, 4.0]) == 1.0",
+  "assert mean_absolute_deviation([1.0, 2.0, 3.0, 4.0, 5.0]) == 1.0",
+  "assert mean_absolute_deviation([1.0, 2.0, 3.0, 4.0, 5.0, 6.0]) == 1.0",
+  "assert mean_absolute_deviation([1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0]) == 1.0",
+  "assert mean_absolute_deviation([1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0]) == 1.0",
+  "assert mean_absolute_deviation([1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0]) == 1.0"
+ ],
+ "HumanEval/5|both|6": [
+  "assert intersperse([], 4) == []",
+  "assert intersperse([1, 2, 3], 4) == [1, 4, 2, 4, 3]",
+  "assert intersperse([1, 2, 3], 0) == [1, 0, 2, 0, 3]",
+  "assert intersperse([1, 2, 3], 1) == [1, 1, 2, 1, 3]",
+  "assert intersperse([1, 2, 3], 2) == [1, 2, 2, 3]",
+  "assert intersperse([1, 2, 3], 3) == [1, 2, 3, 3]"
+ ],
+ "HumanEval/6|both|6": [
+  "assert parse_nested_parens('(()()) ((())) () ((())()())') == [2, 3, 1, 3]",
+  "assert parse_nested_parens('()') == [1]",
+  "assert parse_nested_parens('()()') == [2]",
+  "assert parse_nested_parens('()()()') == [3]",
+  "assert parse_nested_parens('()()()()') == [4]",
+  "assert parse_nested_parens('()()()()()') == [5]"
+ ],
+ "HumanEval/7|both|6": [
+  "assert filter_by_substring([], 'a') == []",
+  "assert filter_by_substring(['abc', 'bacd', 'cde', 'array'], 'a') == ['abc', 'bacd', 'array']",
+  "assert filter_by_substring(['hello', 'world', 'python', 'programming'], 'o') == ['hello', 'world', 'python', 'programming']",
+  "assert filter_by_substring(['apple', 'banana', 'cherry'], 'a') == ['apple', 'banana']",
+  "assert filter_by_substring(['apple', 'banana', 'cherry'], 'z') == []",
+  "assert filter_by_substring(['123', '456', '789'], '1') == ['123']"
+ ],
+ "HumanEval/8|both|6": [
+  "assert sum_product([]) == (0, 1)",
+  "assert sum_product([1, 2, 3, 4]) == (10, 24)",
+  "assert sum_product([1, -2, 3, -4]) == (-6, -24)",
+  "assert sum_product([0, 0, 0]) == (0, 1)",
+  "assert sum_product([1, 2, 3]) == (6, 6)",
+  "assert sum_product([-1, -2, -3]) == (-6, -6)"
+ ],
+ "HumanEval/9|both|6": [
+  "assert rolling_max([1, 2, 3, 2, 3, 4, 2]) == [1, 2, 3, 3, 3, 4, 4]",
+  "assert rolling_max([5, 3, 7, 1, 9, 2]) == [5, 5, 7, 7, 9, 9]",
+  "assert rolling_max([10, 10, 10, 10, 10]) == [10, 10, 10, 10, 10]",
+  "assert rolling_max([1, 2, 3, 4, 5]) == [1, 2, 3, 4, 5]",
+  "assert rolling_max([5, 4, 3, 2, 1]) == [5, 5, 5, 5, 5]",
+  "assert rolling_max([]) == []"
+ ],
+ "HumanEval/10|both|6": [
+  "assert make_palindrome('') == ''",
+  "assert make_palindrome('cat') == 'catac'",
+  "assert make_palindrome('cata') == 'catac'",
+  "assert make_palindrome('level') == 'level'",
+  "assert make_palindrome('noon') == 'noon'",
+  "assert make_palindrome('hello') == 'olleh'"
+ ],
+ "HumanEval/11|both|6": [
+  "assert string_xor('010', '110') == '100'",
+  "assert string_xor('101', '010') == '111'",
+  "assert string_xor('111', '111') == '000'",
+  "assert string_xor('000', '000') == '000'",
+  "assert string_xor('111', '000') == '111'",
+  "assert string_xor('000', '111') == '111'"
+ ],
+ "HumanEval/12|both|6": [
+  "assert longest(['a', 'b', 'c']) == 'a'",
+  "assert longest(['a', 'bb', 'ccc']) == 'ccc'",
+  "assert longest([]) is None",
+  "assert longest(['a', 'b', 'c', 'd']) == 'd'",
+  "assert longest(['a', 'b', 'c', 'd', 'e']) == 'e'",
+  "assert longest(['a', 'b', 'c', 'd', 'e', 'f']) == 'f'"
+ ],
+ "HumanEval/13|both|6": [
+  "assert greatest_common_divisor(3, 5) == 1",
+  "assert greatest_common_divisor(25, 15) == 5",
+  "assert greatest_common_divisor(100, 80) == 20",
+  "assert greatest_common_divisor(17, 17) == 17",
+  "assert greatest_common_divisor(100, 10) == 10",
+  "assert greatest_common_divisor(1, 1) == 1"
+ ],
+ "HumanEval/14|both|6": [
+  "assert all_prefixes('abc') == ['a', 'ab', 'abc']",
+  "assert all_prefixes('hello') == ['h', 'he', 'hel', 'hell', 'hello']",
+  "assert all_prefixes('') == []",
+  "assert all_prefixes('a') == ['a']",
+  "assert all_prefixes('ab') == ['a', 'ab']",
+  "assert all_prefixes('abcde') == ['a', 'ab', 'abc', 'abcd', 'abcde']"
+ ],
+ "HumanEval/15|both|6": [
+  "assert string_sequence(0) == '0'",
+  "assert string_sequence(5) == '0 1 2 3 4 5'",
+  "assert string_sequence(1) == '0 1'",
+  "assert string_sequence(2) == '0 1 2'",
+  "assert string_sequence(3) == '0 1 2 3'",
+  "assert string_sequence(4) == '0 1 2 3 4'"
+ ],
+ "HumanEval/16|both|6": [
+  "assert count_distinct_characters('xyzXYZ') == 3",
+  "assert count_distinct_characters('Jerry') == 4",
+  "assert count_distinct_characters('HelloWorld') == 7",
+  "assert count_distinct_characters('Python3.8') == 9",
+  "assert count_distinct_characters('1234567890') == 10",
+  "assert count_distinct_characters('') == 0"
+ ],
+ "HumanEval/17|both|6": [
+  "assert parse_music('o o| .| o| o| .| .| .| .| o o') == [4, 2, 1, 2, 2, 1, 1, 1, 1, 4, 4]"
+ ],
+ "HumanEval/18|both|6": [
+  "assert how_many_times('', 'a') == 0",
+  "assert how_many_times('aaa', 'a') == 3",
+  "assert how_many_times('aaaa', 'aa') == 3",
+  "assert how_many_times('ababab', 'ab') == 3",
+  "assert how_many_times('hello', 'o') == 2",
+  "assert how_many_times('testtest', 'test') == 2"
+ ],
+ "HumanEval/19|both|6": [
+  "assert sort_numbers('three one five') == 'one three five'",
+  "assert sort_numbers('nine eight seven') == 'seven eight nine'",
+  "assert sort_numbers('zero four two') == 'zero two four'",
+  "assert sort_numbers('six four two') == 'two four six'",
+  "assert sort_numbers('nine eight seven six') == 'six seven eight nine'",
+  "assert sort_numbers('zero one two three four five six seven eight nine') == 'zero one two three four five six seven eight nine'"
+ ],
+ "HumanEval/20|both|6": [
+  "assert find_closest_elements([1.0, 2.0, 3.0, 4.0, 5.0, 2.2]) == (2.0, 2.2)",
+  "assert find_closest_elements([1.0, 2.0, 3.0, 4.0, 5.0, 2.0]) == (2.0, 2.0)"
+ ],
+ "HumanEval/21|both|6": [
+  "assert rescale_to_unit([1.0, 2.0, 3.0, 4.0, 5.0]) == [0.0, 0.25, 0.5, 0.75, 1.0]",
+  "assert rescale_to_unit([-1.0, 0.0, 1.0]) == [0.0, 0.5, 1.0]",
+  "assert rescale_to_unit([0.0, 0.0, 0.0]) == [0.0, 0.0, 0.0]",
+  "assert rescale_to_unit([10.0, 20.0, 30.0]) == [0.0, 0.5, 1.0]",
+  "assert rescale_to_unit([-10.0, -20.0, -30.0]) == [0.0, 0.5, 1.0]",
+  "assert rescale_to_unit([1.0, 1.0, 1.0]) == [0.0, 0.0, 0.0]"
+ ],
+ "HumanEval/22|both|6": [
+  "assert filter_integers(['a', 3.14, 5]) == [5]",
+  "assert filter_integers([1, 2, 3, 'abc', {}, []]) == [1, 2, 3]"
+ ],
+ "HumanEval/23|both|6": [
+  "assert strlen('') == 0",
+  "assert strlen('abc') == 3",
+  "assert strlen('hello world') == 11",
+  "assert strlen('Python') == 6",
+  "assert strlen('12345') == 5"
+ ],
+ "HumanEval/24|both|6": [
+  "assert largest_divisor(15) == 5",
+  "assert largest_divisor(28) == 14",
+  "assert largest_divisor(100) == 50",
+  "assert largest_divisor(1) == 1",
+  "assert largest_divisor(2) == 1",
+  "assert largest_divisor(3) == 1"
+ ],
+ "HumanEval/25|both|6": [
+  "assert factorize(8) == [2, 2, 2]",
+  "assert factorize(25) == [5, 5]",
+  "assert factorize(70) == [2, 5, 7]",
+  "assert factorize(1) == [1]",
+  "assert factorize(2) == [2]",
+  "assert factorize(3) == [3]"
+ ],
+ "HumanEval/26|both|6": [
+  "assert remove_duplicates([1, 2, 3, 2, 4]) == [1, 3, 4]",
+  "assert remove_duplicates([5, 5, 5, 5, 5]) == []",
+  "assert remove_duplicates([10, 20, 30, 40, 50]) == [10, 20, 30, 40, 50]",
+  "assert remove_duplicates([1, 2, 3, 4, 5]) == [1, 2, 3, 4, 5]",
+  "assert remove_duplicates([1, 1, 1, 1, 1]) == []",
+  "assert remove_duplicates([]) == []"
+ ],
+ "HumanEval/27|both|6": [
+  "assert flip_case('Hello') == 'hELLO'",
+  "assert flip_case('WORLD') == 'world'",
+  "assert flip_case('Python') == 'pYTHON'",
+  "assert flip_case('123') == '123'",
+  "assert flip_case('') == ''",
+  "assert flip_case('aBcDeF') == 'AbCdEf'"
+ ],
+ "HumanEval/28|both|6": [
+  "assert concatenate([]) == ''",
+  "assert concatenate(['a', 'b', 'c']) == 'abc'",
+  "assert concatenate(['hello', ' ', 'world']) == 'hello world'",
+  "assert concatenate(['1', '2', '3']) == '123'",
+  "assert concatenate(['Python', 'is', 'awesome']) == 'Python is awesome'",
+  "assert concatenate(['123', '456', '789']) == '123456789'"
+ ],
+ "HumanEval/29|both|6": [
+  "assert filter_by_prefix([], 'a') == []",
+  "assert filter_by_prefix(['abc', 'bcd', 'cde', 'array'], 'a') == ['abc', 'array']",
+  "assert filter_by_prefix(['apple', 'banana', 'cherry', 'date'], 'a') == ['apple', 'banana']",
+  "assert filter_by_prefix(['apple', 'banana', 'cherry', 'date'], 'b') == ['banana', 'cherry']",
+  "assert filter_by_prefix(['apple', 'banana', 'cherry', 'date'], 'c') == ['cherry']",
+  "assert filter_by_prefix(['apple', 'banana', 'cherry', 'date'], 'd') == ['date']"
+ ],
+ "HumanEval/100|both|6": [
+  "assert make_a_pile(3) == [3, 5, 7]",
+  "assert make_a_pile(4) == [4, 6, 8, 10]",
+  "assert make_a_pile(1) == [1]",
+  "assert make_a_pile(2) == [2, 4]",
+  "assert make_a_pile(5) == [5, 7, 9, 11, 13]",
+  "assert make_a_pile(0) == []"
+ ],
+ "HumanEval/101|both|6": [
+  "assert words_string(\"Hi, my name is John\") == [\"Hi\", \"my\", \"name\", \"is\", \"John\"]",
+  "assert words_string(\"One, two, three, four, five, six\") == [\"One\", \"two\", \"three\", \"four\", \"five\", \"six\"]",
+  "assert words_string(\"Hello, world!\") == [\"Hello\", \"world!\"]",
+  "assert words_string(\"Python, is, fun\") == [\"Python\", \"is\", \"fun\"]",
+  "assert words_string(\"One, two, three, four, five, six, seven\") == [\"One\", \"two\", \"three\", \"four\", \"five\", \"six\", \"seven\"]",
+  "assert words_string(\"No, commas, or spaces\") == [\"No\", \"commas\", \"or\", \"spaces\"]"
+ ],
+ "HumanEval/102|both|6": [
+  "assert choose_num(12, 15) == 14",
+  "assert choose_num(13, 12) == -1",
+  "assert choose_num(1, 1) == -1",
+  "assert choose_num(1, 2) == 2",
+  "assert choose_num(2, 3) == 2",
+  "assert choose_num(4, 4) == 4"
+ ],
+ "HumanEval/103|both|6": [
+  "assert rounded_avg(1, 5) == \"0b11\"",
+  "assert rounded_avg(7, 5) == -1",
+  "assert rounded_avg(10, 20) == \"0b1111\"",
+  "assert rounded_avg(20, 33) == \"0b11010\"",
+  "assert rounded_avg(1, 1) == \"0b1\"",
+  "assert rounded_avg(2, 2) == \"0b10\""
+ ],
+ "HumanEval/104|both|6": [
+  "assert unique_digits([15, 33, 1422, 1]) == [1, 15, 33]",
+  "assert unique_digits([152, 323, 1422, 10]) == []",
+  "assert unique_digits([123, 456, 789, 101]) == [1, 3, 5, 7, 9]",
+  "assert unique_digits([2, 4, 6, 8]) == []",
+  "assert unique_digits([111, 222, 333, 444]) == [1, 2, 3, 4]",
+  "assert unique_digits([10, 20, 30, 40]) == [1, 2, 3, 4]"
+ ],
+ "HumanEval/105|both|6": [
+  "assert by_length([2, 1, 1, 4, 5, 8, 2, 3]) == ['Eight', 'Five', 'Four', 'Three', 'Two', 'Two', 'One', 'One']",
+  "assert by_length([]) == []",
+  "assert by_length([1, -1, 55]) == ['One']",
+  "assert by_length([10, 20, 30]) == ['Ten', 'Twenty', 'Thirty']",
+  "assert by_length([9, 8, 7, 6, 5, 4, 3, 2, 1]) == ['Nine', 'Eight', 'Seven', 'Six', 'Five', 'Four', 'Three', 'Two', 'One']",
+  "assert by_length([1, 2, 3, 4, 5, 6, 7, 8, 9]) == ['Nine', 'Eight', 'Seven', 'Six', 'Five', 'Four', 'Three', 'Two', 'One']"
+ ],
+ "HumanEval/106|both|6": [
+  "assert f(5) == [1, 2, 6, 24, 15]",
+  "assert f(0) == []",
+  "assert f(1) == [1]",
+  "assert f(2) == [1, 2]",
+  "assert f(3) == [1, 2, 6]",
+  "assert f(4) == [1, 2, 6, 24]"
+ ],
+ "HumanEval/107|both|6": [
+  "assert even_odd_palindrome(3) == (1, 2)",
+  "assert even_odd_palindrome(12) == (4, 6)",
+  "assert even_odd_palindrome(1) == (1, 0)",
+  "assert even_odd_palindrome(2) == (1, 1)",
+  "assert even_odd_palindrome(10) == (5, 5)",
+  "assert even_odd_palindrome(15) == (7, 8)"
+ ],
+ "HumanEval/108|both|6": [
+  "assert count_nums([]) == 0",
+  "assert count_nums([-1, 11, -11]) == 1",
+  "assert count_nums([1, 1, 2]) == 3",
+  "assert count_nums([-10, -20, -30]) == 0",
+  "assert count_nums([10, 20, 30]) == 3",
+  "assert count_nums([-1, -2, -3]) == 0"
+ ],
+ "HumanEval/109|both|6": [
+  "assert move_one_ball([3, 4, 5, 1, 2]) == True",
+  "assert move_one_ball([3, 5, 4, 1, 2]) == False",
+  "assert move_one_ball([1, 2, 3, 4, 5]) == True",
+  "assert move_one_ball([5, 4, 3, 2, 1]) == True"
+ ],
+ "HumanEval/110|both|6": [
+  "assert exchange([1, 2, 3, 4], [1, 2, 3, 4]) == \"YES\"",
+  "assert exchange([1, 2, 3, 4], [1, 5, 3, 4]) == \"NO\"",
+  "assert exchange([2, 4, 6, 8], [1, 3, 5, 7]) == \"YES\"",
+  "assert exchange([1, 3, 5, 7], [2, 4, 6, 8]) == \"YES\"",
+  "assert exchange([1, 3, 5, 7], [1, 3, 5, 7]) == \"NO\"",
+  "assert exchange([2, 4, 6, 8], [2, 4, 6, 8]) == \"YES\""
+ ],
+ "HumanEval/111|both|6": [
+  "assert histogram('a b c') == {'a': 1, 'b': 1, 'c': 1}",
+  "assert histogram('a b b a') == {'a': 2, 'b': 2}",
+  "assert histogram('a b c a b') == {'a': 2, 'b': 2}",
+  "assert histogram('b b b b a') == {'b': 4}",
+  "assert histogram('') == {}",
+  "assert histogram('a b c a b c') == {'a': 2, 'b': 2, 'c': 2}"
+ ],
+ "HumanEval/112|both|6": [
+  "assert reverse_delete(\"abcde\", \"ae\") == ('bcd', False)",
+  "assert reverse_delete(\"abcdef\", \"b\") == ('acdef', False)",
+  "assert reverse_delete(\"abcdedcba\", \"ab\") == ('cdedc', True)",
+  "assert reverse_delete(\"hello\", \"l\") == ('heo', False)",
+  "assert reverse_delete(\"world\", \"o\") == ('wrd', False)",
+  "assert reverse_delete(\"python\", \"p\") == ('ython', False)"
+ ],
+ "HumanEval/113|both|6": [
+  "assert odd_count(['1234567']) == [\"the number of odd elements 4n the str4ng 4 of the 4nput.\"]"
+ ],
+ "HumanEval/114|both|6": [
+  "assert minSubArraySum([2, 3, 4, 1, 2, 4]) == 1",
+  "assert minSubArraySum([-1, -2, -3]) == -6",
+  "assert minSubArraySum([1, 2, 3, 4, 5]) == 1",
+  "assert minSubArraySum([-1, -2, -3, -4, -5]) == -15",
+  "assert minSubArraySum([1, 2, 3, 4, 5, 6]) == 1",
+  "assert minSubArraySum([-1, -2, -3, -4, -5, -6]) == -15"
+ ],
+ "HumanEval/115|both|6": [
+  "assert max_fill([[0,0,1,0], [0,1,0,0], [1,1,1,1]], 1) == 6",
+  "assert max_fill([[0,0,1,1], [0,0,0,0], [1,1,1,1], [0,1,1,1]], 2) == 5",
+  "assert max_fill([[0,0,0], [0,0,0]], 5) == 0",
+  "assert max_fill([[1,1,1,1], [1,1,1,1], [1,1,1,1], [1,1,1,1]], 3) == 10",
+  "assert max_fill([[0,0,0,0], [0,0,0,0], [0,0,0,0]], 1) == 0",
+  "assert max_fill([[1,1,1,1], [1,1,1,1], [1,1,1,1], [1,1,1,1]], 4) == 10"
+ ],
+ "HumanEval/116|both|6": [
+  "assert sort_array([1, 5, 2, 3, 4]) == [1, 2, 3, 4, 5]",
+  "assert sort_array([-2, -3, -4, -5, -6]) == [-6, -5, -4, -3, -2]",
+  "assert sort_array([1, 0, 2, 3, 4]) == [0, 1, 2, 3, 4]"
+ ],
+ "HumanEval/117|both|6": [
+  "assert select_words(\"Mary had a little lamb\", 4) == [\"little\"]",
+  "assert select_words(\"Mary had a little lamb\", 3) == [\"Mary\", \"lamb\"]",
+  "assert select_words(\"simple white space\", 2) == []",
+  "assert select_words(\"Hello world\", 4) == [\"world\"]",
+  "assert select_words(\"Uncle sam\", 3) == [\"Uncle\"]",
+  "assert select_words(\"Quick brown fox jumps over the lazy dog\", 5) == [\"brown\", \"fox\", \"jumps\", \"over\", \"lazy\"]"
+ ],
+ "HumanEval/118|both|6": [
+  "assert get_closest_vowel(\"yogurt\") == \"u\"",
+  "assert get_closest_vowel(\"FULL\") == \"U\"",
+  "assert get_closest_vowel(\"quick\") == \"\"",
+  "assert get_closest_vowel(\"ab\") == \"\"",
+  "assert get_closest_vowel(\"rhythm\") == \"u\"",
+  "assert get_closest_vowel(\"sky\") == \"u\""
+ ],
+ "HumanEval/119|both|6": [
+  "assert match_parens(['()(', ')']) == 'Yes'",
+  "assert match_parens([')', ')']) == 'No'",
+  "assert match_parens(['(', '(']) == 'Yes'",
+  "assert match_parens([')', '(']) == 'No'",
+  "assert match_parens(['(', ')', '(']) == 'Yes'",
+  "assert match_parens([')', ')', '(']) == 'No'"
+ ],
+ "HumanEval/120|both|6": [
+  "assert maximum([-3, -4, 5], 3) == [-4, -3, 5]",
+  "assert maximum([-4, -3, 5], 2) == [-4, -3]",
+  "assert maximum([-3, 2, 1, 2, -1, -2, 1], 1) == [2]",
+  "assert maximum([1, 2, 3, 4, 5], 1) == [5]",
+  "assert maximum([-1, -2, -3, -4, -5], 1) == [-1]",
+  "assert maximum([1, 2, 3, 4, 5], 0) == []"
+ ],
+ "HumanEval/121|both|6": [
+  "assert solution([5, 8, 7, 1]) == 12",
+  "assert solution([3, 3, 3, 3, 3]) == 9",
+  "assert solution([30, 13, 24, 321]) == 0",
+  "assert solution([1, 3, 5, 7, 9]) == 15",
+  "assert solution([2, 4, 6, 8, 10]) == 0",
+  "assert solution([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]) == 25"
+ ],
+ "HumanEval/122|both|6": [
+  "assert add_elements([111,21,3,4000,5,6,7,8,9], 4) == 24",
+  "assert add_elements([10,20,30,40,50], 5) == 150",
+  "assert add_elements([1,2,3,4,5], 1) == 6",
+  "assert add_elements([100,200,300,400,500], 2) == 600",
+  "assert add_elements([1,2,3,4,5,6,7,8,9,10], 3) == 15",
+  "assert add_elements([1000,2000,3000,4000,5000], 1) == 1000"
+ ],
+ "HumanEval/123|both|6": [
+  "assert get_odd_collatz(5) == [1, 5]",
+  "assert get_odd_collatz(10) == [1, 5]",
+  "assert get_odd_collatz(1) == [1]",
+  "assert get_odd_collatz(2) == [1]",
+  "assert get_odd_collatz(3) == [1, 3]",
+  "assert get_odd_collatz(4) == [1, 3]"
+ ],
+ "HumanEval/124|both|6": [
+  "assert valid_date('03-11-2000') == True",
+  "assert valid_date('15-01-2012') == False",
+  "assert valid_date('04-0-2040') == False",
+  "assert valid_date('06-04-2020') == True",
+  "assert valid_date('06/04/2020') == False",
+  "assert valid_date('02-29-2020') == True"
+ ],
+ "HumanEval/125|both|6": [
+  "assert split_words(\"Hello world!\") == [\"Hello\", \"world!\"]",
+  "assert split_words(\"Hello,world!\") == [\"Hello\", \"world!\"]",
+  "assert split_words(\"abcdef\") == 3",
+  "assert split_words(\"12345\") == 0",
+  "assert split_words(\"a,b,c\") == [\"a\", \"b\", \"c\"]",
+  "assert split_words(\"A,B,C\") == [\"A\", \"B\", \"C\"]"
+ ],
+ "HumanEval/126|both|6": [
+  "assert is_sorted([5]) == True",
+  "assert is_sorted([1, 2, 3, 4, 5]) == True",
+  "assert is_sorted([1, 3, 2, 4, 5]) == False",
+  "assert is_sorted([1, 2, 3, 4, 5, 6]) == True",
+  "assert is_sorted([1, 2, 3, 4, 5, 6, 7]) == True",
+  "assert is_sorted([1, 3, 2, 4, 5, 6, 7]) == False",
+  "assert is_sorted([1, 2, 2, 3, 3, 4]) == True",
+  "assert is_sorted([1, 2, 2, 2, 3, 4]) == False",
+  "assert is_sorted([1, 2, 2, 2, 2, 3, 4]) == True",
+  "assert is_sorted([1, 2, 2, 2, 2, 2, 3, 4]) == False",
+  "assert is_sorted([1, 2, 2, 2, 2, 2, 2, 3, 4]) == True",
+  "assert is_sorted([1, 2, 2, 2, 2, 2, 2, 2, 3, 4]) == False",
+  "assert is_sorted([1, 2, 2, 2, 2, 2, 2, 2, 2, 3, 4]) == True",
+  "assert is_sorted([1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 4]) == False"
+ ],
+ "HumanEval/127|both|6": [
+  "assert intersection((1, 2), (2, 3)) == \"NO\"",
+  "assert intersection((-1, 1), (0, 4)) == \"NO\"",
+  "assert intersection((-3, -1), (-5, 5)) == \"YES\"",
+  "assert intersection((0, 0), (0, 0)) == \"NO\"",
+  "assert intersection((1, 3), (2, 4)) == \"NO\"",
+  "assert intersection((-1, 1), (-5, 5)) == \"YES\""
+ ],
+ "HumanEval/128|both|6": [
+  "assert prod_signs([1, 2, 2, -4]) == -9",
+  "assert prod_signs([0, 1]) == 0",
+  "assert prod_signs([]) == None",
+  "assert prod_signs([1, -1, 1, -1]) == 0",
+  "assert prod_signs([1, 1, 1, 1]) == 4",
+  "assert prod_signs([-1, -1, -1, -1]) == -4"
+ ],
+ "HumanEval/129|both|6": [
+  "assert minPath([[1,2,3], [4,5,6], [7,8,9]], 3) == [1, 2, 1]",
+  "assert minPath([[5,9,3], [4,1,6], [7,8,2]], 1) == [1]",
+  "assert minPath([[1,2,3], [4,5,6], [7,8,9]], 2) == [1, 2]",
+  "assert minPath([[1,2,3], [4,5,6], [7,8,9]], 4) == [1, 2, 3, 1]",
+  "assert minPath([[1,2,3], [4,5,6], [7,8,9]], 5) == [1, 2, 3, 1, 2]",
+  "assert minPath([[1,2,3], [4,5,6], [7,8,9]], 6) == [1, 2, 3, 1, 2, 3]"
+ ]
+}
