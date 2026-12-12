@@ -21,11 +21,8 @@ _BLOCK = re.compile(r"```(?:python|py|Python)?\s*\n(.*?)```", re.S)
 
 
 def extract_code(text, problem):
-    """Turn a model reply into runnable code.
-
-    The original prompt is prepended (imports, helpers); the model's own definition of the
-    entry point comes later in the file and overrides the stub.
-    """
+    """Turn a model reply into runnable code. The prompt is prepended; the
+    model's own definition of the entry point overrides the stub."""
     entry = problem["entry_point"]
     blocks = _BLOCK.findall(text)
     if not blocks and "```" in text:                 # unterminated block
@@ -49,7 +46,7 @@ def solution_only(code, problem):
     return code[len(stub):] if code.startswith(stub) else code
 
 
-# ------------------------------------------------------------------ tests ----
+# Tests
 def _valid_asserts(text, entry):
     tests = []
     for line in text.splitlines():
@@ -67,7 +64,10 @@ def _valid_asserts(text, entry):
 
 
 def docstring_tests(problem):
-    """Turn the docstring's examples (`>>> f(x)` / `f(x) == y` / `f(x) ➞ y`) into asserts."""
+    """Turn the docstring's examples (`>>> f(x)` / `f(x) == y` / `f(x) ➞ y`) into asserts.
+    Problems that list their examples directly (MBPP, see mbpp.py) use that list."""
+    if "examples" in problem:
+        return list(problem["examples"])
     entry = problem["entry_point"]
     lines = problem["prompt"].splitlines()
     tests = []
@@ -94,11 +94,8 @@ def docstring_tests(problem):
 
 
 def get_internal_tests(llm, problem, n_tests=6, source="both", cache=None):
-    """Visible tests that give the agent feedback during search.
-
-    source: "llm" (the paper: model-written tests), "docstring", or "both".
-    Cached, so every method sees exactly the same tests.
-    """
+    """Visible tests for the search: "llm" (as in the paper), "docstring"
+    or "both". Cached, so every method sees the same tests."""
     key = f"{problem['task_id']}|{source}|{n_tests}"
     if cache is not None and key in cache:
         return cache[key]

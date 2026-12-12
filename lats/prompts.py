@@ -64,10 +64,12 @@ REFLECT_SYSTEM = (
     "contradicts the docstring, say so."
 )
 
-def reflect_user(problem_prompt, impl, feedback):
+def reflect_user(problem_prompt, impl, feedback, analysis=""):
+    """analysis: the [error analysis] block from diagnose.py (improvement 1), or empty."""
+    extra = f"{analysis}\n\n" if analysis else ""
     return (f"[function to implement]:\n```python\n{problem_prompt}\n```\n\n"
             f"[implementation]:\n```python\n{impl}\n```\n\n"
-            f"[unit test results]:\n{feedback}\n\n[self-reflection]:")
+            f"[unit test results]:\n{feedback}\n\n{extra}[self-reflection]:")
 
 
 # Internal test generation (Appendix F.4)

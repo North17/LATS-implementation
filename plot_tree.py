@@ -1,9 +1,6 @@
-"""Draw a saved LATS search tree.
+"""Draw a saved LATS tree (colour = internal pass rate, orange ring = returned program).
 
   python plot_tree.py results/trees/<tag>/HumanEval_106.json [--out tree.png]
-
-Circle = a program, coloured and labelled by its internal pass rate; N = visits.
-The orange ring marks the program LATS returned.
 """
 import argparse
 import json

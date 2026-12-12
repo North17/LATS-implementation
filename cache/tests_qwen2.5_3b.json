@@ -1,0 +1,652 @@
+{
+ "HotPotQA/0|checks|4": [
+  "YEAR",
+  "MAX_WORDS[4]"
+ ],
+ "HotPotQA/1|checks|4": [
+  "ONE_OF[\"Hey Pa! There's a Goat on the Roof\" | \"Poleconomy\"]",
+  "CAPITALISED",
+  "MAX_WORDS[4]"
+ ],
+ "HotPotQA/2|checks|4": [
+  "NOT[Newport]",
+  "NOT[South By South West]",
+  "NOT[Coachella]",
+  "NOT[Electric Daisy Carnival]"
+ ],
+ "HotPotQA/3|checks|4": [
+  "ONE_OF[Carlos Tevez | Lionel Messi]",
+  "CAPITALISED",
+  "MAX_WORDS[3]"
+ ],
+ "HotPotQA/4|checks|4": [
+  "ONE_OF[Working Title Films | Focus Features]",
+  "CAPITALISED",
+  "MAX_WORDS[5]"
+ ],
+ "HotPotQA/5|checks|4": [
+  "YEAR",
+  "MAX_WORDS[4]"
+ ],
+ "HotPotQA/6|checks|4": [
+  "ONE_OF[Gujarat | India]",
+  "CAPITALISED",
+  "MAX_WORDS[3]"
+ ],
+ "HotPotQA/7|checks|4": [
+  "ONE_OF[Basketball | Handball]",
+  "MAX_WORDS[5]",
+  "CAPITALISED"
+ ],
+ "HotPotQA/8|checks|4": [
+  "ONE_OF[Damon Stoudamire's cousin | Damon Stoudamire's cousin's name]",
+  "CAPITALISED",
+  "MAX_WORDS[2]"
+ ],
+ "HotPotQA/9|checks|4": [
+  "NOT[\"Rome\"]",
+  "CAPITALISED",
+  "MAX_WORDS[3]"
+ ],
+ "HotPotQA/10|checks|4": [
+  "ONE_OF[American Idol | The Voice]",
+  "MAX_WORDS[4]"
+ ],
+ "HotPotQA/11|checks|4": [
+  "CAPITALISED",
+  "MAX_WORDS[2]",
+  "CONTAINS[nick]",
+  "NOT[Ed Wood]"
+ ],
+ "HotPotQA/12|checks|4": [
+  "ONE_OF[soccer | tennis]",
+  "CAPITALISED",
+  "MAX_WORDS[4]"
+ ],
+ "HotPotQA/13|checks|4": [
+  "ONE_OF[UFC | WEC]",
+  "CAPITALISED",
+  "MAX_WORDS[3]"
+ ],
+ "HotPotQA/14|checks|4": [
+  "YES_NO",
+  "MAX_WORDS[1]"
+ ],
+ "HotPotQA/15|checks|4": [
+  "ONE_OF[Bordan Tkachuk's former employer | Bordan Tkachuk's current employer]",
+  "CAPITALISED",
+  "MAX_WORDS[4]"
+ ],
+ "HotPotQA/16|checks|4": [
+  "ONE_OF[Polytechnic University of the Philippines | California Polytechnic State University]",
+  "YEAR",
+  "NOT[1906]"
+ ],
+ "HotPotQA/17|checks|4": [
+  "CAPITALISED",
+  "MAX_WORDS[4]",
+  "YEAR"
+ ],
+ "HotPotQA/18|checks|4": [
+  "CONTAINS[toy]",
+  "CAPITALISED"
+ ],
+ "HotPotQA/19|checks|4": [
+  "ONE_OF[Ubisoft | Sierra Entertainment]",
+  "CAPITALISED",
+  "MAX_WORDS[2]"
+ ],
+ "HotPotQA/20|checks|4": [
+  "YEAR",
+  "MAX_WORDS[4]"
+ ],
+ "HotPotQA/21|checks|4": [
+  "YES_NO",
+  "MAX_WORDS[1]"
+ ],
+ "HotPotQA/22|checks|4": [
+  "ONE_OF[the Labrador Retriever | the Tibetan Terrier]",
+  "ONE_OF[Labrador Retriever | Tibetan Terrier]",
+  "CAPITALISED",
+  "MAX_WORDS[5]"
+ ],
+ "HotPotQA/23|checks|4": [
+  "NUMBER",
+  "MAX_WORDS[4]"
+ ],
+ "HotPotQA/24|checks|4": [
+  "ONE_OF[Shadwell | Monticello]",
+  "CAPITALISED",
+  "MAX_WORDS[8]"
+ ],
+ "HotPotQA/25|checks|4": [
+  "ONE_OF[Headmaster | Teacher]",
+  "CAPITALISED",
+  "MAX_WORDS[4]"
+ ],
+ "HotPotQA/26|checks|4": [
+  "ONE_OF[USC Stadium | Los Angeles Memorial Coliseum]",
+  "MAX_WORDS[9]",
+  "NOT[USC Stadium]",
+  "NOT[Los Angeles Memorial Coliseum]"
+ ],
+ "HotPotQA/27|checks|4": [
+  "ONE_OF[Queen Elizabeth II | Prince William]",
+  "MAX_WORDS[5]"
+ ],
+ "HotPotQA/28|checks|4": [
+  "NUMBER",
+  "YEAR",
+  "MAX_WORDS[4]"
+ ],
+ "HotPotQA/29|checks|4": [
+  "ONE_OF[NCAA record | NCAA records]",
+  "NUMBER",
+  "MAX_WORDS[4]"
+ ],
+ "HotPotQA/0|both|4|filtered3": {
+  "tests": [
+   "YEAR",
+   "MAX_WORDS[4]"
+  ],
+  "dropped": [],
+  "prep": {
+   "calls": 3,
+   "prompt_tokens": 555,
+   "completion_tokens": 85,
+   "total_tokens": 640,
+   "llm_seconds": 8.14
+  }
+ },
+ "HotPotQA/1|both|4|filtered3": {
+  "tests": [
+   "ONE_OF[\"Hey Pa! There's a Goat on the Roof\" | \"Poleconomy\"]",
+   "CAPITALISED",
+   "MAX_WORDS[4]"
+  ],
+  "dropped": [],
+  "prep": {
+   "calls": 3,
+   "prompt_tokens": 558,
+   "completion_tokens": 140,
+   "total_tokens": 698,
+   "llm_seconds": 8.54
+  }
+ },
+ "HotPotQA/2|both|4|filtered3": {
+  "tests": [
+   "NOT[Newport]",
+   "NOT[South By South West]",
+   "NOT[Coachella]",
+   "NOT[Electric Daisy Carnival]"
+  ],
+  "dropped": [],
+  "prep": {
+   "calls": 3,
+   "prompt_tokens": 546,
+   "completion_tokens": 95,
+   "total_tokens": 641,
+   "llm_seconds": 8.36
+  }
+ },
+ "HotPotQA/3|both|4|filtered3": {
+  "tests": [
+   "CAPITALISED",
+   "MAX_WORDS[3]"
+  ],
+  "dropped": [
+   {
+    "test": "ONE_OF[Carlos Tevez | Lionel Messi]",
+    "reason": "failed by all 3 samples"
+   }
+  ],
+  "prep": {
+   "calls": 3,
+   "prompt_tokens": 540,
+   "completion_tokens": 99,
+   "total_tokens": 639,
+   "llm_seconds": 8.2
+  }
+ },
+ "HotPotQA/4|both|4|filtered3": {
+  "tests": [
+   "ONE_OF[Working Title Films | Focus Features]",
+   "CAPITALISED",
+   "MAX_WORDS[5]"
+  ],
+  "dropped": [],
+  "prep": {
+   "calls": 3,
+   "prompt_tokens": 543,
+   "completion_tokens": 96,
+   "total_tokens": 639,
+   "llm_seconds": 7.73
+  }
+ },
+ "HotPotQA/5|both|4|filtered3": {
+  "tests": [
+   "YEAR",
+   "MAX_WORDS[4]"
+  ],
+  "dropped": [],
+  "prep": {
+   "calls": 3,
+   "prompt_tokens": 558,
+   "completion_tokens": 105,
+   "total_tokens": 663,
+   "llm_seconds": 7.82
+  }
+ },
+ "HotPotQA/6|both|4|filtered3": {
+  "tests": [
+   "ONE_OF[Gujarat | India]",
+   "CAPITALISED",
+   "MAX_WORDS[3]"
+  ],
+  "dropped": [],
+  "prep": {
+   "calls": 3,
+   "prompt_tokens": 525,
+   "completion_tokens": 79,
+   "total_tokens": 604,
+   "llm_seconds": 8.76
+  }
+ },
+ "HotPotQA/7|both|4|filtered3": {
+  "tests": [
+   "MAX_WORDS[5]",
+   "CAPITALISED"
+  ],
+  "dropped": [
+   {
+    "test": "ONE_OF[Basketball | Handball]",
+    "reason": "failed by all 3 samples"
+   }
+  ],
+  "prep": {
+   "calls": 3,
+   "prompt_tokens": 555,
+   "completion_tokens": 106,
+   "total_tokens": 661,
+   "llm_seconds": 7.98
+  }
+ },
+ "HotPotQA/8|both|4|filtered3": {
+  "tests": [
+   "CAPITALISED",
+   "MAX_WORDS[2]"
+  ],
+  "dropped": [
+   {
+    "test": "ONE_OF[Damon Stoudamire's cousin | Damon Stoudamire's cousin's name]",
+    "reason": "failed by all 3 samples"
+   }
+  ],
+  "prep": {
+   "calls": 3,
+   "prompt_tokens": 543,
+   "completion_tokens": 110,
+   "total_tokens": 653,
+   "llm_seconds": 7.67
+  }
+ },
+ "HotPotQA/9|both|4|filtered3": {
+  "tests": [
+   "NOT[\"Rome\"]",
+   "CAPITALISED",
+   "MAX_WORDS[3]"
+  ],
+  "dropped": [],
+  "prep": {
+   "calls": 3,
+   "prompt_tokens": 543,
+   "completion_tokens": 112,
+   "total_tokens": 655,
+   "llm_seconds": 8.38
+  }
+ },
+ "HotPotQA/10|both|4|filtered3": {
+  "tests": [
+   "ONE_OF[American Idol | The Voice]",
+   "MAX_WORDS[4]"
+  ],
+  "dropped": [],
+  "prep": {
+   "calls": 3,
+   "prompt_tokens": 579,
+   "completion_tokens": 118,
+   "total_tokens": 697,
+   "llm_seconds": 7.8
+  }
+ },
+ "HotPotQA/11|both|4|filtered3": {
+  "tests": [
+   "CAPITALISED",
+   "MAX_WORDS[2]",
+   "NOT[Ed Wood]"
+  ],
+  "dropped": [
+   {
+    "test": "CONTAINS[nick]",
+    "reason": "failed by all 3 samples"
+   }
+  ],
+  "prep": {
+   "calls": 3,
+   "prompt_tokens": 519,
+   "completion_tokens": 102,
+   "total_tokens": 621,
+   "llm_seconds": 7.34
+  }
+ },
+ "HotPotQA/12|both|4|filtered3": {
+  "tests": [
+   "ONE_OF[soccer | tennis]",
+   "MAX_WORDS[4]"
+  ],
+  "dropped": [
+   {
+    "test": "CAPITALISED",
+    "reason": "failed by all 3 samples"
+   }
+  ],
+  "prep": {
+   "calls": 3,
+   "prompt_tokens": 537,
+   "completion_tokens": 106,
+   "total_tokens": 643,
+   "llm_seconds": 7.49
+  }
+ },
+ "HotPotQA/13|both|4|filtered3": {
+  "tests": [
+   "ONE_OF[UFC | WEC]",
+   "CAPITALISED",
+   "MAX_WORDS[3]"
+  ],
+  "dropped": [],
+  "prep": {
+   "calls": 3,
+   "prompt_tokens": 552,
+   "completion_tokens": 90,
+   "total_tokens": 642,
+   "llm_seconds": 7.75
+  }
+ },
+ "HotPotQA/14|both|4|filtered3": {
+  "tests": [
+   "MAX_WORDS[1]"
+  ],
+  "dropped": [
+   {
+    "test": "YES_NO",
+    "reason": "failed by all 3 samples"
+   }
+  ],
+  "prep": {
+   "calls": 3,
+   "prompt_tokens": 546,
+   "completion_tokens": 106,
+   "total_tokens": 652,
+   "llm_seconds": 7.87
+  }
+ },
+ "HotPotQA/15|both|4|filtered3": {
+  "tests": [
+   "CAPITALISED",
+   "MAX_WORDS[4]"
+  ],
+  "dropped": [
+   {
+    "test": "ONE_OF[Bordan Tkachuk's former employer | Bordan Tkachuk's current employer]",
+    "reason": "failed by all 3 samples"
+   }
+  ],
+  "prep": {
+   "calls": 3,
+   "prompt_tokens": 540,
+   "completion_tokens": 75,
+   "total_tokens": 615,
+   "llm_seconds": 7.46
+  }
+ },
+ "HotPotQA/16|both|4|filtered3": {
+  "tests": [
+   "ONE_OF[Polytechnic University of the Philippines | California Polytechnic State University]",
+   "NOT[1906]"
+  ],
+  "dropped": [
+   {
+    "test": "YEAR",
+    "reason": "failed by all 3 samples"
+   }
+  ],
+  "prep": {
+   "calls": 3,
+   "prompt_tokens": 564,
+   "completion_tokens": 88,
+   "total_tokens": 652,
+   "llm_seconds": 7.65
+  }
+ },
+ "HotPotQA/17|both|4|filtered3": {
+  "tests": [
+   "CAPITALISED",
+   "MAX_WORDS[4]"
+  ],
+  "dropped": [
+   {
+    "test": "YEAR",
+    "reason": "failed by all 3 samples"
+   }
+  ],
+  "prep": {
+   "calls": 3,
+   "prompt_tokens": 561,
+   "completion_tokens": 75,
+   "total_tokens": 636,
+   "llm_seconds": 7.59
+  }
+ },
+ "HotPotQA/18|both|4|filtered3": {
+  "tests": [
+   "CONTAINS[toy]",
+   "CAPITALISED"
+  ],
+  "dropped": [],
+  "prep": {
+   "calls": 3,
+   "prompt_tokens": 519,
+   "completion_tokens": 64,
+   "total_tokens": 583,
+   "llm_seconds": 7.45
+  }
+ },
+ "HotPotQA/19|both|4|filtered3": {
+  "tests": [
+   "CAPITALISED",
+   "MAX_WORDS[2]"
+  ],
+  "dropped": [
+   {
+    "test": "ONE_OF[Ubisoft | Sierra Entertainment]",
+    "reason": "failed by all 3 samples"
+   }
+  ],
+  "prep": {
+   "calls": 3,
+   "prompt_tokens": 546,
+   "completion_tokens": 96,
+   "total_tokens": 642,
+   "llm_seconds": 7.79
+  }
+ },
+ "HotPotQA/20|both|4|filtered3": {
+  "tests": [
+   "MAX_WORDS[4]"
+  ],
+  "dropped": [
+   {
+    "test": "YEAR",
+    "reason": "failed by all 3 samples"
+   }
+  ],
+  "prep": {
+   "calls": 3,
+   "prompt_tokens": 537,
+   "completion_tokens": 135,
+   "total_tokens": 672,
+   "llm_seconds": 8.02
+  }
+ },
+ "HotPotQA/21|both|4|filtered3": {
+  "tests": [
+   "YES_NO",
+   "MAX_WORDS[1]"
+  ],
+  "dropped": [],
+  "prep": {
+   "calls": 3,
+   "prompt_tokens": 525,
+   "completion_tokens": 98,
+   "total_tokens": 623,
+   "llm_seconds": 7.8
+  }
+ },
+ "HotPotQA/22|both|4|filtered3": {
+  "tests": [
+   "ONE_OF[the Labrador Retriever | the Tibetan Terrier]",
+   "ONE_OF[Labrador Retriever | Tibetan Terrier]",
+   "CAPITALISED",
+   "MAX_WORDS[5]"
+  ],
+  "dropped": [],
+  "prep": {
+   "calls": 3,
+   "prompt_tokens": 543,
+   "completion_tokens": 98,
+   "total_tokens": 641,
+   "llm_seconds": 7.81
+  }
+ },
+ "HotPotQA/23|both|4|filtered3": {
+  "tests": [
+   "NUMBER",
+   "MAX_WORDS[4]"
+  ],
+  "dropped": [],
+  "prep": {
+   "calls": 3,
+   "prompt_tokens": 564,
+   "completion_tokens": 125,
+   "total_tokens": 689,
+   "llm_seconds": 8.01
+  }
+ },
+ "HotPotQA/24|both|4|filtered3": {
+  "tests": [
+   "ONE_OF[Shadwell | Monticello]",
+   "CAPITALISED",
+   "MAX_WORDS[8]"
+  ],
+  "dropped": [],
+  "prep": {
+   "calls": 3,
+   "prompt_tokens": 525,
+   "completion_tokens": 90,
+   "total_tokens": 615,
+   "llm_seconds": 7.62
+  }
+ },
+ "HotPotQA/25|both|4|filtered3": {
+  "tests": [
+   "ONE_OF[Headmaster | Teacher]",
+   "MAX_WORDS[4]"
+  ],
+  "dropped": [
+   {
+    "test": "CAPITALISED",
+    "reason": "failed by all 3 samples"
+   }
+  ],
+  "prep": {
+   "calls": 3,
+   "prompt_tokens": 540,
+   "completion_tokens": 73,
+   "total_tokens": 613,
+   "llm_seconds": 7.71
+  }
+ },
+ "HotPotQA/26|both|4|filtered3": {
+  "tests": [
+   "MAX_WORDS[9]",
+   "NOT[USC Stadium]",
+   "NOT[Los Angeles Memorial Coliseum]"
+  ],
+  "dropped": [
+   {
+    "test": "ONE_OF[USC Stadium | Los Angeles Memorial Coliseum]",
+    "reason": "failed by all 3 samples"
+   }
+  ],
+  "prep": {
+   "calls": 3,
+   "prompt_tokens": 576,
+   "completion_tokens": 126,
+   "total_tokens": 702,
+   "llm_seconds": 7.97
+  }
+ },
+ "HotPotQA/27|both|4|filtered3": {
+  "tests": [
+   "MAX_WORDS[5]"
+  ],
+  "dropped": [
+   {
+    "test": "ONE_OF[Queen Elizabeth II | Prince William]",
+    "reason": "failed by all 3 samples"
+   }
+  ],
+  "prep": {
+   "calls": 3,
+   "prompt_tokens": 534,
+   "completion_tokens": 100,
+   "total_tokens": 634,
+   "llm_seconds": 7.9
+  }
+ },
+ "HotPotQA/28|both|4|filtered3": {
+  "tests": [
+   "NUMBER",
+   "YEAR",
+   "MAX_WORDS[4]"
+  ],
+  "dropped": [],
+  "prep": {
+   "calls": 3,
+   "prompt_tokens": 567,
+   "completion_tokens": 150,
+   "total_tokens": 717,
+   "llm_seconds": 8.37
+  }
+ },
+ "HotPotQA/29|both|4|filtered3": {
+  "tests": [
+   "ONE_OF[NCAA record | NCAA records]",
+   "MAX_WORDS[4]"
+  ],
+  "dropped": [
+   {
+    "test": "NUMBER",
+    "reason": "failed by all 3 samples"
+   }
+  ],
+  "prep": {
+   "calls": 3,
+   "prompt_tokens": 522,
+   "completion_tokens": 90,
+   "total_tokens": 612,
+   "llm_seconds": 7.68
+  }
+ }
+}

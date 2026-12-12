@@ -1,10 +1,7 @@
-"""Results table (and chart, with matplotlib) from results/*.jsonl.
+"""Results table and chart from results/runs/*.jsonl.
 
-  python summarize.py                  # all runs, on the problems every run finished
-  python summarize.py --prefix hard    # only runs whose tag starts with "hard"
-  python summarize.py --all-rows       # each run on everything it finished
-
-Writes results/summary[_<prefix>].md and .png. Tokens = the method's own LLM tokens.
+  python summarize.py --prefix hard [--labels "hard=As written,hard_filtered=Filtered"] [--all-rows]
+Writes results/summary[_<prefix>].md and .png. Tokens include the filter's cost (not Base LM's).
 """
 import argparse
 import glob
@@ -15,7 +12,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 METHOD_ORDER = ["base", "reflexion", "lats"]
 METHOD_LABEL = {"base": "Base LM", "reflexion": "Reflexion", "lats": "LATS"}
 
-SERIES = ["#2a78d6", "#eb6834", "#1baf7a", "#eda100"]
+SERIES = ["#2a78d6", "#eb6834", "#1baf7a", "#eda100", "#8a5cd1"]
 INK, INK_2, GRID, SURFACE = "#1f1f1e", "#5f5e58", "#e4e3dd", "#fcfcfb"
 
 
@@ -36,7 +33,7 @@ def main():
     labels = dict(kv.split("=", 1) for kv in args.labels.split(",") if "=" in kv)
 
     runs = {}
-    for path in sorted(glob.glob(os.path.join(ROOT, "results", "*.jsonl"))):
+    for path in sorted(glob.glob(os.path.join(ROOT, "results", "runs", "*.jsonl"))):
         name = os.path.basename(path)[:-6]
         if args.prefix and not name.startswith(args.prefix):
             continue
@@ -56,12 +53,14 @@ def main():
         if not rs:
             continue
         m = lambda key: sum(r.get(key, 0) for r in rs) / len(rs)
+        filter_cost = m("filter_tokens") if method != "base" else 0.0
         table.append({
             "run": name, "tag": tag, "method": method, "model": rs[0].get("model", ""),
+            "dataset": rs[0]["task_id"].split("/")[0],
             "problems": len(rs), "solved": sum(r["passed"] for r in rs),
             "pass@1": 100 * sum(r["passed"] for r in rs) / len(rs),
             "internal_all_pass": 100 * sum(r["internal_ratio"] == 1.0 for r in rs) / len(rs),
-            "avg_tokens": m("total_tokens"),
+            "avg_tokens": m("total_tokens") + filter_cost,
             "avg_llm_calls": m("calls"), "avg_nodes": m("nodes"), "avg_seconds": m("seconds"),
         })
     order = lambda t: (t["tag"], METHOD_ORDER.index(t["method"]) if t["method"] in METHOD_ORDER else 9)
@@ -122,7 +121,11 @@ def chart(table, labels, out, plt):
                             xytext=(0, 3), textcoords="offset points", ha="center",
                             fontsize=9, color=INK)
         ax.set_xticks(range(len(methods)))
-        ax.set_xticklabels([METHOD_LABEL.get(m, m) for m in methods], color=INK, fontsize=10)
+        qa = table[0]["dataset"] == "HotPotQA"
+        names = {**METHOD_LABEL, "base": "ReAct"} if qa else METHOD_LABEL
+        ax.set_xticklabels([names.get(m, m) for m in methods], color=INK, fontsize=10)
+        if qa and key == "pass@1":
+            title = "Accuracy: exact match (%)"
         ax.set_title(title, loc="left", fontsize=11, color=INK, pad=10)
         ax.grid(axis="y", color=GRID, linewidth=0.8, zorder=0)
         for s in ("top", "right", "left"):
@@ -133,7 +136,7 @@ def chart(table, labels, out, plt):
     if len(tags) > 1:
         axes[0].legend(frameon=False, loc="upper left", fontsize=9)
     model = table[0]["model"]
-    fig.text(0.01, 0.01, f"HumanEval, {table[0]['problems']} problems" + (f", {model}" if model else ""),
+    fig.text(0.01, 0.01, f"{table[0]['dataset']}, {table[0]['problems']} problems" + (f", {model}" if model else ""),
              fontsize=8.5, color=INK_2)
     fig.tight_layout(rect=(0, 0.04, 1, 1))
     fig.savefig(out, dpi=200, facecolor=SURFACE)

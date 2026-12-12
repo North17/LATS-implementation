@@ -1,0 +1,67 @@
+HumanEval/101	failed by all 3 samples	assert words_string("No, commas, or spaces") == ["No", "commas", "or", "spaces"]
+HumanEval/102	failed by all 3 samples	assert choose_num(12, 15) == 14
+HumanEval/104	failed by all 3 samples	assert unique_digits([123, 456, 789, 101]) == [1, 3, 5, 7, 9]
+HumanEval/104	failed by all 3 samples	assert unique_digits([111, 222, 333, 444]) == [1, 2, 3, 4]
+HumanEval/104	failed by all 3 samples	assert unique_digits([10, 20, 30, 40]) == [1, 2, 3, 4]
+HumanEval/105	failed by all 3 samples	assert by_length([10, 20, 30]) == ['Ten', 'Twenty', 'Thirty']
+HumanEval/107	failed by all 3 samples	assert even_odd_palindrome(1) == (1, 0)
+HumanEval/107	failed by all 3 samples	assert even_odd_palindrome(10) == (5, 5)
+HumanEval/107	failed by all 3 samples	assert even_odd_palindrome(15) == (7, 8)
+HumanEval/108	failed by all 3 samples	assert count_nums([-10, -20, -30]) == 0
+HumanEval/108	failed by all 3 samples	assert count_nums([-1, -2, -3]) == 0
+HumanEval/109	failed by all 3 samples	assert move_one_ball([3, 4, 5, 1, 2]) == True
+HumanEval/109	failed by all 3 samples	assert move_one_ball([5, 4, 3, 2, 1]) == True
+HumanEval/112	failed by all 3 samples	assert reverse_delete("world", "o") == ('wrd', False)
+HumanEval/114	failed by all 3 samples	assert minSubArraySum([-1, -2, -3, -4, -5, -6]) == -15
+HumanEval/115	failed by all 3 samples	assert max_fill([[1,1,1,1], [1,1,1,1], [1,1,1,1], [1,1,1,1]], 3) == 10
+HumanEval/115	failed by all 3 samples	assert max_fill([[1,1,1,1], [1,1,1,1], [1,1,1,1], [1,1,1,1]], 4) == 10
+HumanEval/117	failed by all 3 samples	assert select_words("Quick brown fox jumps over the lazy dog", 5) == ["brown", "fox", "jumps", "over", "lazy"]
+HumanEval/118	failed by all 3 samples	assert get_closest_vowel("rhythm") == "u"
+HumanEval/118	failed by all 3 samples	assert get_closest_vowel("sky") == "u"
+HumanEval/119	failed by all 3 samples	assert match_parens(['(', '(']) == 'Yes'
+HumanEval/119	failed by all 3 samples	assert match_parens([')', '(']) == 'No'
+HumanEval/120	failed by all 3 samples	assert maximum([-4, -3, 5], 2) == [-4, -3]
+HumanEval/126	failed by all 3 samples	assert is_sorted([1, 2, 2, 2, 2, 2, 3, 4]) == False
+HumanEval/126	failed by all 3 samples	assert is_sorted([1, 2, 2, 2, 2, 2, 2, 2, 3, 4]) == False
+HumanEval/126	failed by all 3 samples	assert is_sorted([1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 4]) == False
+HumanEval/128	failed by all 3 samples	assert prod_signs([1, -1, 1, -1]) == 0
+HumanEval/128	failed by all 3 samples	assert prod_signs([-1, -1, -1, -1]) == -4
+HumanEval/129	failed by all 3 samples	assert minPath([[1,2,3], [4,5,6], [7,8,9]], 4) == [1, 2, 3, 1]
+HumanEval/129	failed by all 3 samples	assert minPath([[1,2,3], [4,5,6], [7,8,9]], 5) == [1, 2, 3, 1, 2]
+HumanEval/129	failed by all 3 samples	assert minPath([[1,2,3], [4,5,6], [7,8,9]], 6) == [1, 2, 3, 1, 2, 3]
+MBPP/12	failed by all 3 samples	assert sort_matrix([[5, 3, 2], [4, 1, 6], [7, 8, 9]]) == [[4, 1, 6], [5, 3, 2], [7, 8, 9]]
+MBPP/12	failed by all 3 samples	assert sort_matrix([[10, 20, 30], [40, 50, 60], [70, 80, 90]]) == [[40, 50, 60], [70, 80, 90], [10, 20, 30]]
+MBPP/12	failed by all 3 samples	assert sort_matrix([[100, 200, 300], [400, 500, 600], [700, 800, 900]]) == [[400, 500, 600], [700, 800, 900], [100, 200, 300]]
+MBPP/137	failed by all 3 samples	assert zero_count([0, 1, 2, -1, -5, 6, 0, -3, -2, 3, 4, 6, 8]) == 0.181818
+MBPP/106	failed by all 3 samples	assert add_lists([1, 2, 3], (1, 2)) == (1, 2, 3, 1, 2)
+MBPP/106	failed by all 3 samples	assert add_lists([1, 2, 3], (1)) == (1, 2, 3, 1)
+MBPP/412	failed by all 3 samples	assert remove_odd([1,2,3,4,5,6,7]) == [2,4,6,8]
+MBPP/413	failed by all 3 samples	assert extract_nth_element([('Greyson Fulton', 98, 99), ('Brady Kent', 97, 96), ('Wyatt Knott', 91, 94), ('Beau Turnbull', 94, 98)], 3) == [None, None, None, None]
+MBPP/413	failed by all 3 samples	assert extract_nth_element([('Greyson Fulton', 98, 99), ('Brady Kent', 97, 96), ('Wyatt Knott', 91, 94), ('Beau Turnbull', 94, 98)], 4) == [None, None, None, None]
+MBPP/413	failed by all 3 samples	assert extract_nth_element([('Greyson Fulton', 98, 99), ('Brady Kent', 97, 96), ('Wyatt Knott', 91, 94), ('Beau Turnbull', 94, 98)], 5) == [None, None, None, None]
+MBPP/415	failed by all 3 samples	assert max_Product([-1,-2,-3,-4,-7,-0,-8,-4]) == (-1,-2)
+MBPP/286	failed by all 3 samples	assert max_sub_array_sum_repeated([-1, -2, -3], 3, 2) == -3
+MBPP/286	failed by all 3 samples	assert max_sub_array_sum_repeated([-1, -2, -3], 3, 4) == -3
+MBPP/104	failed by all 3 samples	assert sort_sublists([["dog", "cat"], ["elephant", "giraffe"], ["hippo", "koala"]]) == [['dog', 'cat'], ['elephant', 'giraffe'], ['hippo', 'koala']]
+MBPP/104	failed by all 3 samples	assert sort_sublists([["sun", "moon"], ["star", "planet"], ["comet", "asteroid"]]) == [['sun', 'moon'], ['star', 'planet'], ['comet', 'asteroid']]
+MBPP/104	failed by all 3 samples	assert sort_sublists([["red", "blue"], ["green", "yellow"], ["purple", "pink"]]) == [['red', 'blue'], ['green', 'yellow'], ['purple', 'pink']]
+MBPP/94	failed by all 3 samples	assert index_minimum([('Alice', 18), ('Bob', 22), ('Charlie', 19)]) == 'Bob'
+MBPP/94	failed by all 3 samples	assert index_minimum([('David', 15), ('Eve', 17), ('Frank', 16)]) == 'Frank'
+MBPP/266	failed by all 3 samples	assert lateralsurface_cube(2) == 24
+MBPP/266	failed by all 3 samples	assert lateralsurface_cube(3) == 54
+MBPP/266	failed by all 3 samples	assert lateralsurface_cube(4) == 96
+HotPotQA/3	failed by all 3 samples	ONE_OF[Carlos Tevez | Lionel Messi]
+HotPotQA/7	failed by all 3 samples	ONE_OF[Basketball | Handball]
+HotPotQA/8	failed by all 3 samples	ONE_OF[Damon Stoudamire's cousin | Damon Stoudamire's cousin's name]
+HotPotQA/11	failed by all 3 samples	CONTAINS[nick]
+HotPotQA/12	failed by all 3 samples	CAPITALISED
+HotPotQA/14	failed by all 3 samples	YES_NO
+HotPotQA/15	failed by all 3 samples	ONE_OF[Bordan Tkachuk's former employer | Bordan Tkachuk's current employer]
+HotPotQA/16	failed by all 3 samples	YEAR
+HotPotQA/17	failed by all 3 samples	YEAR
+HotPotQA/19	failed by all 3 samples	ONE_OF[Ubisoft | Sierra Entertainment]
+HotPotQA/20	failed by all 3 samples	YEAR
+HotPotQA/25	failed by all 3 samples	CAPITALISED
+HotPotQA/26	failed by all 3 samples	ONE_OF[USC Stadium | Los Angeles Memorial Coliseum]
+HotPotQA/27	failed by all 3 samples	ONE_OF[Queen Elizabeth II | Prince William]
+HotPotQA/29	failed by all 3 samples	NUMBER

@@ -1,9 +1,6 @@
-"""pass@1 after each iteration for Reflexion and LATS (our version of the paper's Fig. 3).
+"""pass@1 after each iteration (our version of the paper's Fig. 3).
 
   python plot_iterations.py --tag iters
-
-Needs a run made with this version of run.py (rows carry "passed_by_iter").
-Writes results/iterations_<tag>.md and .png.
 """
 import argparse
 import json
@@ -15,7 +12,7 @@ INK, INK_2, GRID, SURFACE = "#1f1f1e", "#5f5e58", "#e4e3dd", "#fcfcfb"
 
 
 def load(tag, method):
-    path = os.path.join(ROOT, "results", f"{tag}_{method}.jsonl")
+    path = os.path.join(ROOT, "results", "runs", f"{tag}_{method}.jsonl")
     if not os.path.exists(path):
         return {}
     rows = [json.loads(l) for l in open(path, encoding="utf-8") if l.strip()]
@@ -81,7 +78,8 @@ def main():
     ax.legend(frameon=False, loc="upper left", fontsize=9)
     ax.set_title("Performance over successive iterations (ours)", loc="left", fontsize=11, color=INK)
     model = next(iter(runs.values()))[common[0]].get("model", "")
-    fig.text(0.01, 0.01, f"HumanEval, {n} problems, {model}. Iteration 0 = first attempt (Base LM).\n"
+    dataset = common[0].split("/")[0]
+    fig.text(0.01, 0.01, f"{dataset}, {n} problems, {model}. Iteration 0 = first attempt (Base LM).\n"
              "Paper, Fig. 3 (GPT-3.5): LATS scales better with more iterations than Reflexion.",
              fontsize=8, color=INK_2)
     fig.tight_layout(rect=(0, 0.07, 1, 1))

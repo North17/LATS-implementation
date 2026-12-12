@@ -1,7 +1,4 @@
-"""Minimal Ollama chat client (standard library only) with token counting.
-
-Ollama must be running locally. Endpoint: http://localhost:11434 (override with OLLAMA_HOST).
-"""
+"""Minimal Ollama client (standard library only) with token counting. OLLAMA_HOST sets the endpoint."""
 import json
 import os
 import time
@@ -45,16 +42,9 @@ class LLM:
         self.max_tokens = max_tokens
         self.timeout = timeout
 
-    def chat(self, messages, temperature=0.0, max_tokens=None):
-        """messages: [{"role": "system" | "user" | "assistant", "content": str}, ...]"""
-        body = json.dumps({
-            "model": self.model,
-            "messages": messages,
-            "stream": False,
-            "options": {"temperature": temperature, "num_ctx": self.num_ctx,
-                        "num_predict": max_tokens or self.max_tokens},
-        }).encode("utf-8")
-        req = urllib.request.Request(OLLAMA_HOST + "/api/chat", data=body,
+    def _post(self, path, body, reply_key):
+        """POST to Ollama with retries; counts calls and tokens. Returns the JSON reply."""
+        req = urllib.request.Request(OLLAMA_HOST + path, data=json.dumps(body).encode("utf-8"),
                                      headers={"Content-Type": "application/json"})
         t0 = time.time()
         last_err = None
@@ -62,7 +52,7 @@ class LLM:
             try:
                 with urllib.request.urlopen(req, timeout=self.timeout) as resp:
                     data = json.loads(resp.read().decode("utf-8"))
-                if "message" not in data:
+                if reply_key not in data:
                     raise RuntimeError(f"Unexpected Ollama reply: {str(data)[:300]}")
                 break
             except urllib.error.HTTPError as e:
@@ -79,4 +69,36 @@ class LLM:
         usage.prompt_tokens += data.get("prompt_eval_count", 0) or 0
         usage.completion_tokens += data.get("eval_count", 0) or 0
         usage.seconds += time.time() - t0
+        return data
+
+    def chat(self, messages, temperature=0.0, max_tokens=None):
+        """messages: [{"role": "system" | "user" | "assistant", "content": str}, ...]"""
+        data = self._post("/api/chat", {
+            "model": self.model,
+            "messages": messages,
+            "stream": False,
+            "options": {"temperature": temperature, "num_ctx": self.num_ctx,
+                        "num_predict": max_tokens or self.max_tokens},
+        }, "message")
         return data["message"]["content"]
+
+    def complete(self, prompt, temperature=0.0, max_tokens=None, stop=None, top_logprobs=0):
+        """Raw text continuation (no chat template) -> (text, logprobs or None)."""
+        body = {
+            "model": self.model,
+            "prompt": prompt,
+            "raw": True,
+            "stream": False,
+            "options": {"temperature": temperature, "num_ctx": self.num_ctx,
+                        "num_predict": max_tokens or self.max_tokens},
+        }
+        if stop:
+            body["options"]["stop"] = list(stop)
+        if top_logprobs:
+            body["logprobs"] = True
+            body["top_logprobs"] = top_logprobs
+        data = self._post("/api/generate", body, "response")
+        text = data["response"]
+        for s in stop or ():                       # some versions leave the stop string in
+            text = text.split(s)[0]
+        return text, data.get("logprobs")

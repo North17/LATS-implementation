@@ -1,14 +1,9 @@
-"""Runs generated code against assert tests in a separate Python process.
-
-This is the environment: an action is a full program, the observation is which tests pass.
-Note: model-written code runs on your machine (subprocess + timeout, not a sandbox),
-as in standard HumanEval evaluation.
-"""
+"""Runs generated code against assert tests in a subprocess (timeout, not a sandbox)."""
 import json
 import subprocess
 import sys
 
-# Child process: reads {"code", "tests"} from stdin, prints per-test results as JSON.
+# Child process: {code, tests} on stdin -> per-test results as JSON.
 _RUNNER = r'''
 import ast, json, sys, io, contextlib
 payload = json.loads(sys.stdin.read())

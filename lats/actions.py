@@ -14,11 +14,11 @@ def generate_initial(llm, problem, temperature=0.0):
     return extract_code(reply, problem)
 
 
-def self_reflect(llm, problem, code, feedback):
-    """A few sentences on why the program fails its tests."""
+def self_reflect(llm, problem, code, feedback, analysis=""):
+    """A few sentences on why the program fails its tests (analysis: improvement 1)."""
     return llm.chat([
         {"role": "system", "content": P.REFLECT_SYSTEM},
-        {"role": "user", "content": P.reflect_user(problem["prompt"], solution_only(code, problem), feedback)},
+        {"role": "user", "content": P.reflect_user(problem["prompt"], solution_only(code, problem), feedback, analysis)},
     ], temperature=0.0, max_tokens=256).strip()
 
 

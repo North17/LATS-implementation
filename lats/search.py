@@ -1,13 +1,12 @@
-"""LATS (Zhou et al., ICML 2024): Monte Carlo tree search over programs.
-
-Node = a candidate program. Action = write a new full program (terminal, so no simulation).
-Reward = fraction of internal tests passed. One iteration:
-select -> reflect -> expand -> evaluate -> (stop if solved) -> backpropagate.
+"""LATS for programs. Node = a program; each iteration: select -> reflect -> expand ->
+evaluate -> backpropagate (no simulation: every action is a full program).
 """
 import math
+from collections import Counter
 
 from .actions import generate_initial, self_reflect, improve, normalise
-from .executor import run_tests
+from .diagnose import categorize, tally, analysis_text
+from .reward import evaluate
 
 
 class Node:
@@ -18,6 +17,7 @@ class Node:
         self.id = Node._ids
         self.code = code
         self.feedback = test_result["feedback"]
+        self.failed = test_result["failed"]
         self.reward = test_result["ratio"]
         self.parent = parent
         self.children = []
@@ -67,9 +67,12 @@ def _quiet(*args, **kwargs):
 
 
 def run_lats(llm, problem, tests, cfg, log=_quiet):
-    """cfg: k, n, w, max_depth, temperature. Pass log=print to trace the search."""
+    """cfg: k, n, w, max_depth, temperature; optional error_reflection (improvement 1),
+    weighted_reward + doc_weight (improvement 3). Pass log=print to trace the search."""
+    error_reflection = getattr(cfg, "error_reflection", False)
+    categories = Counter()             # failure categories seen when reflecting
     root_code = generate_initial(llm, problem)
-    root = Node(root_code, run_tests(root_code, tests))
+    root = Node(root_code, evaluate(root_code, tests, problem, cfg))
     seen = {normalise(root_code): root}
     log(f"root  #{root.id}: first attempt passes {root.reward:.2f} of internal tests")
     trace = [root.code]                # answer LATS would give after each iteration
@@ -90,7 +93,12 @@ def run_lats(llm, problem, tests, cfg, log=_quiet):
 
             # 2. Reflection on why the selected program fails
             if node.reflection is None:
-                node.reflection = self_reflect(llm, problem, node.code, node.feedback)
+                items = categorize(node.failed, problem["entry_point"])
+                tally(categories, items)
+                analysis = analysis_text(items) if error_reflection else ""
+                if analysis:
+                    log("diagnose  " + analysis.splitlines()[0])
+                node.reflection = self_reflect(llm, problem, node.code, node.feedback, analysis)
             memory = "\n".join(node.path_reflections()[-2:])
             log(f"reflect  {node.reflection[:160].replace(chr(10), ' ')}...")
 
@@ -105,7 +113,7 @@ def run_lats(llm, problem, tests, cfg, log=_quiet):
                 if key in seen:
                     log(f"  child  duplicate of #{seen[key].id}, skipped")
                     continue
-                child = Node(s, run_tests(s, tests), parent=node)
+                child = Node(s, evaluate(s, tests, problem, cfg), parent=node)
                 seen[key] = child
                 node.children.append(child)
                 new_children.append(child)
@@ -133,4 +141,5 @@ def run_lats(llm, problem, tests, cfg, log=_quiet):
     log(f"\nreturn  #{best.id} (reward {best.reward:.2f}, depth {best.depth}) "
         f"out of {len(nodes)} programs")
     return {"code": best.code, "internal_ratio": best.reward, "iterations": it,
-            "nodes": len(nodes), "tree": root.to_dict(), "trace": trace}
+            "nodes": len(nodes), "tree": root.to_dict(), "trace": trace,
+            "error_categories": dict(categories)}
