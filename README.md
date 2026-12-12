@@ -1,4 +1,4 @@
-# LATS on HumanEval with a local model
+# LATS with a local model: HumanEval, MBPP and HotPotQA
 
 A small re-implementation of **Language Agent Tree Search** (Zhou et al., ICML 2024) for
 code generation, compared with the paper's two baselines, Base LM and Reflexion, and for
